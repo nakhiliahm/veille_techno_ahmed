@@ -2,7 +2,7 @@
 
 420-E05-UC – Veille technologique en cybersécurité · Évaluation 4 · Microsoft Azure
 
-**Environnement :** groupe de ressources `rg-cwpp-MA` (Canada Central), compte de stockage `cwppma`, conteneur `depot-fournisseurs`.
+**Environnement :** groupe de ressources `rg-cwpp-AN` (Canada Central), compte de stockage `cwppan`, conteneur `depot-fournisseurs`.
 
 ---
 
@@ -10,7 +10,7 @@
 
 ### Q1. Paramètres de Defender for Storage
 
-Defender for Storage est activé **sur le compte de stockage `cwppma` seulement** (« Enabled on storage account »), avec l'analyse des maliciels au chargement (On-upload malware scanning) activée. La détection des données sensibles est désactivée, et l'option « Override Defender for Storage subscription-level settings » est à Off.
+Defender for Storage est activé **sur le compte de stockage `cwppan` seulement** (« Enabled on storage account »), avec l'analyse des maliciels au chargement (On-upload malware scanning) activée. La détection des données sensibles est désactivée, et l'option « Override Defender for Storage subscription-level settings » est à Off.
 
 ![État de la protection](captures/q1-defender-storage-active.jpeg)
 
@@ -53,7 +53,7 @@ Le fichier EICAR (`facture-fournisseur.txt`) et un fichier sain (`facture-saine.
 |---|---|
 | Titre de l'alerte | Malicious blob uploaded to storage account |
 | Gravité | Élevée (High) |
-| Ressource touchée | Compte de stockage `cwppma` (groupe de ressources `rg-cwpp-MA`, Azure subscription 1) |
+| Ressource touchée | Compte de stockage `cwppan` (groupe de ressources `rg-cwpp-AN`, Azure subscription 1) |
 | Heure de détection | 20 novembre 2026, 19 h 46 (heure locale), soit 2026-11-21 00:46 UTC |
 | Tactique MITRE ATT&CK indiquée | Lateral Movement (mouvement latéral) |
 | Actions recommandées par Defender | Consulter les journaux de la ressource; isoler le blob infecté (le déplacer ou le supprimer) et envisager une réponse automatisée; soumettre le blob pour analyse en cas de faux positif; tracer l'origine du dépôt avec les journaux de diagnostic, bloquer l'entité compromise et faire la rotation des clés du compte de stockage |
@@ -136,7 +136,7 @@ Limite : l'analyse repose surtout sur des signatures et de la réputation; un ma
 
 ### Q12. Preuve de suppression
 
-Le journal d'activité montre l'opération **Delete Storage Account** à l'état *Succeeded*, et la liste des groupes de ressources ne contient plus `rg-cwpp-MA` (il ne reste que `RG-SiteWeb-Azure`, qui n'appartient pas à ce TP). Dans les paramètres d'environnement, aucun plan Defender n'est activé au niveau de l'abonnement (tous à Off, sauf Foundational CSPM, qui est gratuit).
+Le journal d'activité montre l'opération **Delete Storage Account** à l'état *Succeeded*, et la liste des groupes de ressources ne contient plus `rg-cwpp-AN` (il ne reste que `RG-SiteWeb-Azure`, qui n'appartient pas à ce TP). Dans les paramètres d'environnement, aucun plan Defender n'est activé au niveau de l'abonnement (tous à Off, sauf Foundational CSPM, qui est gratuit).
 
 ![Journal d'activité](captures/q12-journal-activite.jpeg)
 
